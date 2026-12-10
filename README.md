@@ -1,6 +1,6 @@
 # 🛍️ Myntra Sales & Product Analytics Dashboard — Power BI
 
-An end-to-end, **2-page interactive Power BI Business Intelligence Dashboard** built on **1,80,000+ Myntra order transactions** and **2,500+ product SKUs** (`01-Jan-2023` to `01-May-2025`). Designed with a modern **Neon Dark Glassmorphism UI**, the report transforms raw, inconsistent e-commerce CSV exports into executive-ready sales, inventory, brand, and regional insights.
+An end-to-end, **3-page interactive Power BI Business Intelligence Dashboard** built on **1,80,000+ Myntra order transactions** and **2,500+ product SKUs** (`01-Jan-2023` to `01-May-2025`). Designed with a modern **Neon Dark Glassmorphism UI**, the report transforms raw, inconsistent e-commerce CSV exports into executive-ready sales, inventory, brand, and regional insights.
 
 🔗 **GitHub Repository:** [priyal-24/Myntra-Dashboard](https://github.com/priyal-24/Myntra-Dashboard)
 
@@ -8,27 +8,21 @@ An end-to-end, **2-page interactive Power BI Business Intelligence Dashboard** b
 
 > *GitHub par `.mp4` recording embed karne ke liye apni video file ko GitHub README editor me drag-and-drop karein, ya repo me upload karke neeche link update karein:*
 
-https://www.google.com/search?q=https://github.com/priyal-24/Myntra-Dashboard/blob/main/Myntra_Dashboard_Demo.mp4
+https://github.com/priyal-24/Myntra-Dashboard/blob/main/Myntra_Dashboard_Demo.mp4
 
 ## 📌 Table of Contents
 
-1. [Project Objectives](https://www.google.com/search?q=%23-project-objectives)
-
-2. [Dataset Overview](https://www.google.com/search?q=%23-dataset-overview)
-
-3. [Data Cleaning & Power Query (ETL)](https://www.google.com/search?q=%23-data-cleaning--power-query-etl)
-
-4. [Data Modeling (Star Schema)](https://www.google.com/search?q=%23-data-modeling-star-schema)
-
-5. [Key DAX Measures](https://www.google.com/search?q=%23-key-dax-measures)
-
-6. [Dashboard Walkthrough](https://www.google.com/search?q=%23-dashboard-walkthrough)
-
-7. [Key Business Insights](https://www.google.com/search?q=%23-key-business-insights)
-
-8. [Tools & Skills Demonstrated](https://www.google.com/search?q=%23-tools--skills-demonstrated)
-
-9. [Author](https://www.google.com/search?q=%23-author)
+1. [Project Objectives](#project-objectives)
+2. [Dataset Overview](#dataset-overview)
+3. [Data Cleaning & Power Query (ETL)](#data-cleaning--power-query-etl)
+4. [Data Modeling (Star Schema)](#data-modeling-star-schema)
+5. [Key DAX Measures](#key-dax-measures)
+6. [Dashboard Walkthrough](#dashboard-walkthrough)
+7. [Key Business Insights](#key-business-insights)
+8. [Tools & Skills Demonstrated](#tools--skills-demonstrated)
+9. [Project Folder Structure](#project-folder-structure)
+10. [How to Use](#how-to-use)
+11. [Author](#author)
 
 ## 🎯 Project Objectives
 
@@ -38,7 +32,7 @@ https://www.google.com/search?q=https://github.com/priyal-24/Myntra-Dashboard/bl
 
 * **Analyze Product & Inventory Health:** Evaluate SKU distribution across categories, size-wise stock availability (`XS`–`XL`), brand-level revenue leadership, order fulfillment split, and top-performing products.
 
-* **Deliver Intuitive UX:** Provide seamless cross-page navigation (`Sales Overview` ↔ `Product Analysis`) with synchronized multi-select slicers.
+* **Deliver Intuitive UX:** Provide seamless cross-page navigation between `Home Page`, `Sales Overview`, and `Product Analysis` with synchronized multi-select slicers.
 
 ## 📂 Dataset Overview
 
@@ -71,6 +65,8 @@ Before building visuals, raw data anomalies were resolved in **Power Query Edito
      else Date.FromText([Order_Date])
      
      
+     
+     
      ```
 
 3. **Size-Wise Inventory Unpivoting (`Product_Sizes`)**
@@ -78,11 +74,12 @@ Before building visuals, raw data anomalies were resolved in **Power Query Edito
    * Duplicated `myntra_product_catalog` into `Product_Sizes` and applied **Unpivot Columns** across `XS`, `S`, `M`, `L`, `XL` → creating `Size` and `Inventory_Units` (`Whole Number`) while keeping `SKU` unique in the master product dimension.
 
 ### 📸 Power Query (ETL) Preview
-
+![Power Query ETL Preview](Output/power_query.png)
 
 ## 🗂️ Data Modeling (Star Schema)
 
-A clean **1-to-Many Star Schema** connects dimensions to fact tables, ensuring slicers filter both pages accurately:
+
+A clean **1-to-Many Star Schema** connects dimensions to fact tables, ensuring slicers filter the relevant report pages accurately:
 
 * **`myntra_product_catalog[SKU]` (1)** ➔ **`myntra_orders_master[SKU]` (\*)**
 
@@ -93,7 +90,7 @@ A clean **1-to-Many Star Schema** connects dimensions to fact tables, ensuring s
 A dedicated **`DateTable`** was generated via DAX (`CALENDAR(DATE(2023, 1, 1), DATE(2025, 5, 31))`) with `Year`, `MonthYear`, and `MonthStart` columns for chronological continuous trendlines.
 
 ### 📸 Data Model (Star Schema)
-
+![Data Model Star Schema](Output/data_model.png)
 
 ## 📐 Key DAX Measures (`_Measures`)
 
@@ -119,13 +116,27 @@ VAR Pct = DIVIDE(Curr - Prev, Prev)
 RETURN "vs Mar-2025: " & IF(Pct >= 0, "▲ ", "▼ ") & FORMAT(ABS(Pct), "0.0%")
 
 
+
+
 ```
 
 ## 📊 Dashboard Walkthrough
 
-### 🔹 Page 1: `SALES OVERVIEW`
+### 🏠 Page 1: `HOME PAGE`
+![Myntra Dashboard Home Page](Output/Home.png)
 
+* **Dashboard Welcome Section:** Introduces the Myntra Data Intelligence Dashboard with a branded welcome banner and the tagline *Explore. Analyze. Grow.*
 
+* **Executive KPI Cards:** Shows Total Orders (`180,000`), Total Revenue (`₹ 118.90 Cr`), Total Products (`2,500`), and Total Customers (`1,80,000`), along with the displayed growth indicators.
+
+* **Section Previews:** Provides visual introductions to `Sales Overview` and `Product Analysis`.
+
+* **Sidebar Navigation:** Provides navigation areas for Home, Sales Overview, Product Analysis, and Filters.
+
+* **Key Insights Strip:** Highlights the top customer (Mark Carter), most units sold (Bookshelf), highest-revenue product (Laptop), top region (East), top category (Electronics), and average transaction (`$916.77`).
+
+### 🔹 Page 2: `SALES OVERVIEW`
+![Sales Overview Dashboard](Output/Sales_Overview.png)
 
 * **Interactive Left Slicers:** Multi-select checkbox filters for **Brand**, **Category**, and **City Tier** with a translucent dark-glass finish.
 
@@ -141,9 +152,8 @@ RETURN "vs Mar-2025: " & IF(Pct >= 0, "▲ ", "▼ ") & FORMAT(ABS(Pct), "0.0%")
 
 * **Orders by Brand (Clustered Bar Chart):** Compares order volume across all 10 brands.
 
-### 🔹 Page 2: `PRODUCT ANALYSIS`
-
-
+### 🔹 Page 3: `PRODUCT ANALYSIS`
+![Product Analysis Dashboard](Output/Product_Analysis.png)
 
 * **Product Distribution (Donut Chart):** Highlights SKU share across top categories alongside a **`Total Products: 2,500`** KPI card.
 
@@ -153,7 +163,7 @@ RETURN "vs Mar-2025: " & IF(Pct >= 0, "▲ ", "▼ ") & FORMAT(ABS(Pct), "0.0%")
 
 * **City Tier Analysis — Revenue (Clustered Column Chart):** Compares revenue contribution across `Tier 2`, `Tier 1`, and `Tier 3`.
 
-* **Top 10 Products by Revenue (Table Visual):** Uses a `Top N = 10` visual filter sorted descending by `Total Revenue`, paired with a **neon pill `← Back to Page 1` navigation button**.
+* **Top 10 Products by Revenue (Table Visual):** Uses a `Top N = 10` visual filter sorted descending by `Total Revenue`, paired with a **neon pill `← Back to Sales Overview` navigation button**.
 
 * **Order Status Distribution (Donut Chart):** Breaks down fulfillment health across `Delivered`, `Shipped`, `Returned`, and `Cancelled` with a **`Total Orders: 180,000`** summary card.
 
@@ -204,17 +214,21 @@ RETURN "vs Mar-2025: " & IF(Pct >= 0, "▲ ", "▼ ") & FORMAT(ABS(Pct), "0.0%")
 │   └── myntra_festive_orders.csv
 ├── Sample Dashboard Images/
 ├── Output/
+│   ├── Home.png
 │   ├── power_query.png
 │   ├── data_model.png
-│   ├── sales_overview.png
-│   └── product_analysis.png
+│   ├── Sales_Overview.png
+│   └── Product_Analysis.png
 ├── Myntra_Dashboard.pbix
 ├── Myntra_Dashboard_Demo.mp4
 ├── myntra_logo.png
-├── bar-chart.png
+└── Background.png
+├── bar_chart.png
 ├── cube.png
 ├── filter.png
 └── README.md
+
+
 
 ```
 
@@ -225,11 +239,13 @@ RETURN "vs Mar-2025: " & IF(Pct >= 0, "▲ ", "▼ ") & FORMAT(ABS(Pct), "0.0%")
    ```
    git clone https://github.com/priyal-24/Myntra-Dashboard.git
    
+   
+   
    ```
 
 2. Open `Myntra_Dashboard.pbix` in **Power BI Desktop**.
 
-3. Use the left sidebar (**Page 1 / Page 2**), **Brand / Category / City Tier** slicers, and **← Back to Page 1** button (`Ctrl + Click`) to explore the interactive report.
+3. Use the left sidebar (**Home Page / Sales Overview / Product Analysis**), **Brand / Category / City Tier** slicers, and the page-navigation controls (`Ctrl + Click` in Power BI Desktop) to explore the interactive report.
 
 ## 👩‍💻 Author
 
